@@ -1,17 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-typedef struct process_info {
-  int process_id;
-  int arrival_time;
-  int running_time;
-} Process;
-
-typedef struct process_return {
-    Process* processes;
-    int length;
-} Process_r;
+#include "main.h"
+#include "round-robin.h"
 
 Process_r get_processes() {
   FILE *p_file = fopen("processes.txt", "r");
@@ -59,7 +50,7 @@ Process_r get_processes() {
         break;
     }
     r_t = temp;
-    result[pcount-1] = (Process){pid, a_t, r_t};
+    result[pcount-1] = (Process){pid, a_t, r_t, r_t};
     pcount++;
   }
   fclose(p_file);
@@ -68,6 +59,7 @@ Process_r get_processes() {
 
 int main() {
   Process_r ps = get_processes();
+  round_robin(&ps);
   printf("%d\n", ps.processes[1].arrival_time);
   free(ps.processes);
   return 0;
