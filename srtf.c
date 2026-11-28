@@ -18,7 +18,7 @@ int main(void) {
     }
 
     char line[256];
-    fgets(line, sizeof(line), in);          /* header setrini kecirik */
+    fgets(line, sizeof(line), in);          
 
     int cap = 16, n = 0;
     Process *p = malloc(cap * sizeof(Process));
