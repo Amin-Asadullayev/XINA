@@ -3,6 +3,7 @@
 #include <string.h>
 #include "main.h"
 #include "round-robin.h"
+#include "srtf.h"
 
 Process_r get_processes() {
   FILE *p_file = fopen("processes.txt", "r");
@@ -60,6 +61,7 @@ Process_r get_processes() {
 int main() {
   Process_r ps = get_processes();
   round_robin(&ps);
+  srtf(&ps); 
   printf("%d\n", ps.processes[1].arrival_time);
   free(ps.processes);
   return 0;
