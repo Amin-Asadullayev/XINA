@@ -1,6 +1,6 @@
 
-#include "main.h"
 #include "round-robin.h"
+#include "main.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -47,6 +47,7 @@ int round_robin(Process_r *processes) {
   int time = 0;
   int comp = 0;
   int next_process = 0;
+  int total_exec = 0;
 
   for (int i = 0; i < processes->length - 1; i++) { // bubble sort
     for (int j = 0; j < processes->length - i - 1; j++) {
@@ -58,6 +59,21 @@ int round_robin(Process_r *processes) {
         processes->processes[j + 1] = temp;
       }
     }
+  }
+
+  FILE *file = fopen("XINA_RR.txt", "w");
+
+  if (file == NULL) {
+    fprintf(stderr, "File could not be opened");
+    return 1;
+  }
+
+  int *compl_time = calloc(processes->length, sizeof(int));
+
+  if (compl_time == NULL) {
+    fclose(file);
+    fprintf(stderr, "Could not initialize array");
+    return 1;
   }
 
   while (comp < processes->length) {
@@ -73,26 +89,30 @@ int round_robin(Process_r *processes) {
 
     if (q.first == NULL) {
       if (next_process < processes->length) {
-        printf("Time %d: No process is running rn\n", time);
+        printf("time %d: No process is running rn\n", time);
+        fprintf(file, "time %d: No process is running rn\n", time);
         time++;
         continue;
       }
       break;
     }
 
-    Process *currentProcess = remove_queue(&q); // next one
+    Process *currProcess = remove_queue(&q); // next one
 
     // let's find exec time
-    int execution = currentProcess->remaining_time < quantum
-                        ? currentProcess->remaining_time
+    int execution = currProcess->remaining_time < quantum
+                        ? currProcess->remaining_time
                         : quantum;
 
     // printing each time span
     for (int i = 0; i < execution; i++) {
-      printf("time %d: running process %d\n", time, currentProcess->process_id);
+      printf("time %d: running process %d\n", time, currProcess->process_id);
+      fprintf(file, "time %d: running process: %d\n", time,
+              currProcess->process_id);
 
-      currentProcess->remaining_time--;
+      currProcess->remaining_time--;
       time++;
+      total_exec++;
     }
 
     // if there are any processes that came during exec
@@ -107,14 +127,32 @@ int round_robin(Process_r *processes) {
       next_process++;
     }
 
-    if (currentProcess->remaining_time > 0) {
-      if (add(&q, currentProcess)) {
+    if (currProcess->remaining_time > 0) {
+      if (add(&q, currProcess)) {
         fprintf(stderr, "Malloc failed\n");
         return 1;
       }
-    } else
+    } else {
+      compl_time[currProcess - processes->processes] = time;
       comp++;
+    }
   }
 
+  double total_wait = 0;
+  double total_turn = 0;
+
+  for (int i = 0; i < processes->length; i++) {
+    int turn = compl_time[i] - processes->processes[i].arrival_time;
+    int wait = turn - processes->processes[i].running_time;
+    total_wait += wait;
+    total_turn += turn;
+  }
+
+  fprintf(file, "\nAvarage wait time : %.2f\n", total_wait / processes->length);
+  fprintf(file, "Avarage turn time: %.2f\n", total_turn / processes->length);
+  fprintf(file, "Avarage CPU usage : %.2f %%\n", time > 0 ? (double)total_exec / time * 100 : 0);
+
+  free(compl_time);
+  fclose(file);
   return 0;
 }
