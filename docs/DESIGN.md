@@ -9,7 +9,8 @@ usage.
 
 ## Overall structure
 
-The program is split into one module per algorithm, plus a shared core:
+The program is split into one module per algorithm, plus a shared core. All
+sources live in `src/`:
 
 ```
             processes.txt
@@ -22,7 +23,7 @@ The program is split into one module per algorithm, plus a shared core:
    fcfs()   round_robin()   srtf()
       │           │           │
       ▼           ▼           ▼
-XINA_FCRS.txt XINA_RR.txt XINA_SRTF.txt
+XINA_FCFS.txt XINA_RR.txt XINA_SRTF.txt
 ```
 
 - **`main.h` / `main.c`**: define the shared data types, parse the input file
@@ -71,9 +72,9 @@ waiting time can always be computed as `turnaround - running_time`.
 
 ## Input parsing
 
-`get_processes()` reads `processes.txt` line by line with `fgets`, skips the
-header line, and parses three comma-separated integers per line by hand,
-ignoring spaces. A fixed buffer of 256 `Process` entries is allocated, which
+`get_processes()` reads `processes.txt` line by line with `fgets` (or returns
+`{NULL, 0}` if the file cannot be opened), skips the header line, and parses
+three comma-separated integers per line by hand, ignoring spaces. A fixed buffer of 256 `Process` entries is allocated, which
 caps the workload at 256 processes. Parsing by hand instead of with `sscanf`
 tolerates spacing differences such as `1,0,2` and `1, 0, 2`.
 
@@ -109,7 +110,6 @@ tolerates spacing differences such as `1,0,2` and `1, 0, 2`.
      preempted.
   5. If the process finished, record its completion time in `compl_time[]`.
      The index comes from pointer arithmetic against the array base.
-- Also prints the timeline to stdout.
 
 ### Shortest Remaining Time First (`srtf.c`)
 
@@ -139,21 +139,6 @@ Any new algorithm added after Round Robin must likewise reset
 ## Output
 
 Each algorithm writes to its own file in the working directory
-(`XINA_FCRS.txt`, `XINA_RR.txt`, `XINA_SRTF.txt`), so the three results can be
+(`XINA_FCFS.txt`, `XINA_RR.txt`, `XINA_SRTF.txt`), so the three results can be
 compared side by side. Each file has the timeline, a blank line, and then the
 three metrics.
-
-## Known limitations and possible improvements
-
-- At most 256 processes, and only non-negative integer times.
-- The quantum is fixed at compile time. It could be read from the command
-  line instead.
-- `main()` still has a debug `printf` of `ps.processes[1].arrival_time`,
-  which reads past the data if the input has fewer than two processes (or if
-  `processes.txt` is missing). It should be removed.
-- Idle lines and metric labels are worded differently in each module, and
-  some labels are misspelled ("Avarage"). Precision also varies (`%.1f` in
-  SRTF, `%.2f` elsewhere). A shared output helper would make them consistent.
-- The FCFS output file is named `XINA_FCRS.txt`, not `XINA_FCFS.txt`.
-- In Round Robin, if a `malloc` fails part-way through, the function returns
-  without closing the file or freeing the queue.
