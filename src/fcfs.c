@@ -34,7 +34,7 @@ void fcfs(Process_r* ps) {
         processes[j + 1] = key;
     }
 
-    FILE* output = fopen("XINA_FCRS.txt", "w");
+    FILE* output = fopen("XINA_FCFS.txt", "w");
 
     if (output == NULL) {
         printf("Could not create output file.\n");
@@ -109,5 +109,5 @@ void fcfs(Process_r* ps) {
     fclose(output);
     free(processes);
 
-    printf("Output saved to XINA_FCRS.txt\n");
+    printf("Output saved to XINA_FCFS.txt\n");
 }

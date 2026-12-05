@@ -6,7 +6,7 @@ SRCS := main.c fcfs.c round-robin.c srtf.c
 OBJS := $(SRCS:.c=.o)
 HDRS := main.h fcfs.h round-robin.h srtf.h
 
-OUTPUTS := XINA_FCRS.txt XINA_RR.txt XINA_SRTF.txt
+OUTPUTS := XINA_FCFS.txt XINA_RR.txt XINA_SRTF.txt
 
 .PHONY: all run clean distclean
 
