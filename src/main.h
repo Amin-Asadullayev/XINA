@@ -1,7 +1,7 @@
 #ifndef MAIN_H
 #define MAIN_H
 
-#define MAXSIZE 256;
+#define MAXSIZE 256
 
 typedef struct process_info {
     int process_id;
