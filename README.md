@@ -4,7 +4,7 @@ A small C program that runs the given process workload through three scheduling 
 
 | Algorithm | Type | Output file |
 |-----------|------|-------------|
-| First Come First Served (FCFS) | non-preemptive | `XINA_FCRS.txt` |
+| First Come First Served (FCFS) | non-preemptive | `XINA_FCFS.txt` |
 | Round Robin (RR)| preemptive | `XINA_RR.txt` |
 | Shortest Remaining Time First (SRTF) | preemptive | `XINA_SRTF.txt` |
 
@@ -82,7 +82,7 @@ Average cpu usage: 100.00 %
 
 1. Edit `src/processes.txt`.
 2. Run `make run` from `src/`.
-3. Open `XINA_FCRS.txt`, `XINA_RR.txt` and `XINA_SRTF.txt` and look at the
+3. Open `XINA_FCFS.txt`, `XINA_RR.txt` and `XINA_SRTF.txt` and look at the
    timelines and averages.
 
 
