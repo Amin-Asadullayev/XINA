@@ -1,3 +1,0 @@
-process_id, arrival_time, running_time
-1, 0, 2
-2, 1, 1
