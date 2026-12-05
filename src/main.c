@@ -13,7 +13,11 @@ Process_r get_processes() {
     return (Process_r){NULL, 0};
   }
   char buffer[256];
-  Process *result = malloc(256 * sizeof(Process));
+  Process *result = malloc(MAXSIZE * sizeof(Process));
+  if (result == NULL) {
+    fclose(p_file);
+    return (Process_r){NULL, 0};
+}
   int pid, a_t, r_t;
   int pcount = 0;
   while (fgets(buffer, sizeof(buffer), p_file)) {
